@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# array contract: df.reduce(a, fn, z) where a is ARRAY-like
+# callback contract is identical to Array.prototype.reduce: (acc, value, index, array)
+# ONLY run where the first argument is a known ARRAY - object/dictionary reduces
+# must use functional.reduceObject.* (naive .reduce on an object is a TypeError,
+# and Object.keys(...).reduce() would hand the callback KEYS instead of values)
+# never matched on purpose: string lambdas (df.lambda), 2-arg no-seed calls
+# see samples/dojo/functional.reduce.js
+
+# Generated/modified by AI Kilo Code 7.8.27-gratex-028, used model gti-litellm/mimo-2.6-flash
+grasp \
+	-e 'df.reduce($a,_func,$z)' \
+	-R '({{a}}).reduce({{_func}}, {{z}})' \
+	"$@"

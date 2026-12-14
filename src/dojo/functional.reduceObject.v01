@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# object/dictionary contract, 3-param function callback (simplest observed shape):
+# dojo foldl on an object calls f(acc, value, key, obj) - native reduce on
+# Object.keys() would call f(acc, KEY, index), so the params are SWAPPED back
+# via entries destructure: (prev, val, key) -> (prev, [key, val])
+# Object expression evaluated once; callback body is kept byte-identical
+# observed in init repo: json/_schema2obj/namingConventionImpl.js _genByName/_getByFile,
+# json/_schemaDeref/cli.js preloadRefs (anonymous, multi-statement)
+# never matched on purpose: string lambdas (operators.js:135 - convert by hand),
+# 2-param callbacks, 4-param callbacks, no-seed calls - later versions
+# border cases: dojo skips keys shadowing Object.prototype (entries keeps them);
+# native passes the entries array as 4th callback arg, not the source object
+# (none of the observed callbacks use the 4th arg)
+# see samples/dojo/functional.reduceObject.js
+
+# Generated/modified by AI Kilo Code 7.8.27-gratex-028, used model gti-litellm/mimo-2.6-flash
+grasp \
+	-e 'df.reduce($a,function $n($prev,$val,$key){ _$body },$z)' \
+	-R 'Object.entries({{a}}).reduce(function {{n}}({{prev}}, [{{key}}, {{val}}]) { {{body | join "\n"}} }, {{z}})' \
+	"$@"

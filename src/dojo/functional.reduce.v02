@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# array contract, arrow callbacks: df.reduce(a, (acc, v, i) => ..., z)
+# arrow is passed through by df.lambda (typeof == "function") and ignores the
+# f.call(o, ...) this-injection, so the swap is behaviour-identical
+# ONLY run where the first argument is a known ARRAY - see functional.reduceObject.v02
+# never matched on purpose: string lambdas, 2-arg no-seed calls
+# see samples/dojo/functional.reduce.js
+
+# Generated/modified by AI Kilo Code 7.8.27-gratex-028, used model gti-litellm/mimo-2.6-flash
+grasp \
+	-e 'df.reduce($a,_arrow,$z)' \
+	-R '({{a}}).reduce({{_arrow}}, {{z}})' \
+	"$@"

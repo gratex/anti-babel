@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# object/dictionary contract, 3-param ARROW callback, expression body
+# same entries + param swap as v01, arrows only: (prev, val, key) -> (prev, [key, val])
+# observed arrow uses are modernized code - run after v01 has taken the
+# legacy function-expression cases (simplest first)
+# never matched on purpose: block-body arrows, 2-param arrows, string lambdas,
+# no-seed calls - later versions
+# see samples/dojo/functional.reduceObject.js
+
+# Generated/modified by AI Kilo Code 7.8.27-gratex-028, used model gti-litellm/mimo-2.6-flash
+grasp \
+	-e 'df.reduce($a,($prev,$val,$key)=>$e,$z)' \
+	-R 'Object.entries({{a}}).reduce(({{prev}}, [{{key}}, {{val}}]) => {{e}}, {{z}})' \
+	"$@"
