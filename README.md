@@ -19,6 +19,8 @@ Currently available refactoring scripts:
 - dojo/array.map
 - dojo/df.keys
 - dojo/dstring.trim
+- dojo/functional.reduce
+- dojo/functional.reduceObject
 - dojo/hitch2bind
 - dojo/lang.isArray
 - dojo/lang.isFunction
@@ -53,6 +55,8 @@ Check what is changed and if behaves same (naive samples for now):
 	# for dojo samples use dnode
 
 	< samples/dojo/dstring.trim.js src/dojo/dstring.trim.v01  | tee x.js; dnode x.js; rm x.js
+	< samples/dojo/functional.reduceObject.js src/dojo/functional.reduceObject.v01  | tee x.js; dnode x.js; rm x.js # NOTE: object family - run functional.reduceObject.* (v01 fn, v02 arrow), NOT functional.reduce.* on dictionaries
+	< samples/dojo/functional.reduce.js src/dojo/functional.reduce.v01  | tee x.js; dnode x.js; rm x.js # NOTE: array family - v01 fn, v02 arrow; seedless + string-lambda cases stay unmatched by design
 
 Run on your project:
 	
@@ -68,6 +72,10 @@ Run on your project:
 	$AB/src/dojo/df.keys.v01 -i -r .
 	$AB/src/dojo/dstring.trim.v01 -i -r .
 	$AB/src/dojo/dstring.trim.v02 -i -r .
+	$AB/src/dojo/functional.reduce.v01 -i -r .
+	$AB/src/dojo/functional.reduce.v02 -i -r .
+	$AB/src/dojo/functional.reduceObject.v01 -i -r .
+	$AB/src/dojo/functional.reduceObject.v02 -i -r .
 	$AB/src/dojo/hitch2bind.v01 -i -r .
 	$AB/src/dojo/hitch2bind.v02 -i -r .
 	$AB/src/dojo/hitch2bind.v03 -i -r .

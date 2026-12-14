@@ -1,4 +1,5 @@
 # ignore this file, this is internal generator of README.sh
+# Generated/modified by AI Kilo Code 7.8.27-gratex-028, used model gti-litellm/mimo-2.6-flash
 
 echo "
 # anti-babel
@@ -45,6 +46,8 @@ Check what is changed and if behaves same (naive samples for now):
 	# for dojo samples use dnode
 
 	< samples/dojo/dstring.trim.js src/dojo/dstring.trim.v01  | tee x.js; dnode x.js; rm x.js
+	< samples/dojo/functional.reduceObject.js src/dojo/functional.reduceObject.v01  | tee x.js; dnode x.js; rm x.js # NOTE: object family - run functional.reduceObject.* (v01 fn, v02 arrow), NOT functional.reduce.* on dictionaries
+	< samples/dojo/functional.reduce.js src/dojo/functional.reduce.v01  | tee x.js; dnode x.js; rm x.js # NOTE: array family - v01 fn, v02 arrow; seedless + string-lambda cases stay unmatched by design
 
 Run on your project:
 	
